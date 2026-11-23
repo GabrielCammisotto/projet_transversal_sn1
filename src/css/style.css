@@ -151,7 +151,6 @@ body{
     color:#1F1400;
 }
 
-/* Play */
 .play {
     max-width: 38rem;
     margin: clamp(2rem, 8vw, 6rem) auto;

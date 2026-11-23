@@ -58,6 +58,7 @@ for ($i = 0; $i < strlen($word); $i++) {
 $errorCount = count($_SESSION['missed']);
 $lost       = ($errorCount >= $MAX_ERRORS);
 $finished   = $won || $lost;
+<<<<<<< HEAD
 require __DIR__ . '/header.php';
 ?>
 <main class="play">
@@ -98,5 +99,37 @@ require __DIR__ . '/header.php';
         <?php endif; ?>
     </section>
 </main>
+=======
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman</title>
+</head>
+<body>
+    <h1>Hangman</h1>
+
+    <h2><?= $display ?></h2>
+
+    <p>Mistakes: <?= $errorCount ?> / <?= $MAX_ERRORS ?></p>
+    <p>Wrong letters: <?= implode(", ", $_SESSION['missed']) ?></p>
+
+    <?php if ($won): ?>
+        <p><strong>Congratulations, you won!</strong></p>
+    <?php elseif ($lost): ?>
+        <p><strong>You lost! The word was: <?= $word ?></strong></p>
+    <?php else: ?>
+
+        <form method="post">
+            <input type="text" name="letter" maxlength="1" size="2" autofocus required>
+            <button type="submit">Submit</button>
+        </form>
+    <?php endif; ?>
+
+    <?php if ($finished): ?>
+        <p><a href="play.php?new=1">Play again</a></p>
+    <?php endif; ?>
+>>>>>>> 0285e00 (feat:move everything to source folder)
 </body>
 </html>
