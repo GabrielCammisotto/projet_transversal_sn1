@@ -1,1 +1,5 @@
-Groupe : Gabriel ,Thomas ,Léandre
+# Jeu du Pendu
+
+Gabriel Cammisotto
+Thomas Le Magoariec
+Léandre Maras
