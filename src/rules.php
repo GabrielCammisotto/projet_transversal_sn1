@@ -67,8 +67,8 @@
         <p>Your points from every game are added up. The players with the highest total appear at the top of the leaderboard.</p>
     </section>
 
-    <section>
-        
+    <section class ="rules_btn">
+        <a href="./index.php" class="btn">Start a game</a>        
     </section>
 
 
