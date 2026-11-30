@@ -1,14 +1,24 @@
 <?php
 session_start();
 $MAX_ERRORS = 7; 
-$mots = ["LINUX", "DISTRO", "NIXOS", "DEBIAN", "CODEBERG"];
+$words = [
+    0 => ["LINUX", "NIXOS"],
+    1 => ["DISTRO", "DEBIAN"],
+    2 => ["CODEBERG"]
+];
+if (!isset($_SESSION['word']) || isset($_GET['diff']) || isset($_GET['new'])) {
 
+    $diff = isset($_GET['diff']) ? (int) $_GET['diff'] : 1;
 
+    newGame($diff, $words);
+    $_SESSION["diff"] = $diff;  
+    header("Location: play.php");           
+    exit;
+}
 
-
-function newGame($mots)
+function newGame($diff, $words)
 {
-    $word = $mots[array_rand($mots)];       
+    $word = $words[$diff][rand(0, count($words[$diff]) - 1)];
     $_SESSION['word']    = $word;
     $_SESSION['found']   = [$word[0]];      
     $_SESSION['missed']  = [];
@@ -17,11 +27,6 @@ function newGame($mots)
 }
 
 
-if (!isset($_SESSION['word']) || isset($_GET['new'])) {
-    newGame($mots);
-    header("Location: play.php");           
-    exit;
-}
 
 
 
@@ -98,7 +103,7 @@ require __DIR__ . '/header.php';
                 <?php else: ?>
                     <p>You lost! The word was <strong><?= $word ?></strong>.</p>
                 <?php endif; ?>
-                <a class="game-action" href="play.php?new=1">Play again</a>
+                <a class="game-action" href="play.php?diff=<?= $_SESSION["diff"] ?>">Play again</a>
             </div>
         <?php else: ?>
             <form method="post" class="guess-form">
@@ -107,12 +112,18 @@ require __DIR__ . '/header.php';
                     <input id="letter" type="text" name="letter" maxlength="1" 
                            autocomplete="off" autocapitalize="characters" autofocus>
                     <button type="submit" class="game-action">Submit</button>
-            
+            </form>
             <form method="post" class="guess-form">
                 <input type="text" name="guess" size="64" placeholder="Guess the word">
                 <button type="submit" class = "game-action">Guess</button>
             </form>
         <?php endif; ?>
+        <?php if ($finished): ?>
+        <p>
+            <a href="play.php?diff=<?= $_SESSION["diff"] ?>">Play again</a> |
+            <a href="index.php">Change difficulty</a>
+        </p>
+    <?php endif; ?>
     </section>
 </main>
 </body>
