@@ -1,6 +1,5 @@
 <?php include("header.php")?>
-<html>
-<body class='how_to_play'>
+<main class="how_to_play">
     <section class="intro">
         <h1>How to play</h1>
         <p>Find the hidden word before the hangman is complete. Each mistake costs you a life.</p>
@@ -70,4 +69,5 @@
     <section class ="rules_btn">
         <a href="./index.php" class="btn">Start a game</a>        
     </section>
+</main>
 <?php include("footer.php")?>

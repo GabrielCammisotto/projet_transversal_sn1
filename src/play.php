@@ -27,6 +27,7 @@ if (!isset($_SESSION['word']) || isset($_GET['new'])) {
 
 
 
+$previouslyFound = $_SESSION['found'];
 if (isset($_POST['letter'])) {
     $letter = strtoupper($_POST['letter']);
 
@@ -84,8 +85,14 @@ $finished   = $won || $lost;
         </div>
 
         <div class="word-slots" role="group" aria-label="Word">
+            <?php $revealDelay = 0; ?>
             <?php foreach (explode(' ', trim($display)) as $slot): ?>
-                <span><?= $slot ?></span>
+                <?php if ($slot !== '_' && !in_array($slot, $previouslyFound, true)): ?>
+                    <span class="tile-reveal" style="--delay: <?= $revealDelay ?>ms"><?= $slot ?></span>
+                    <?php $revealDelay += 100; ?>
+                <?php else: ?>
+                    <span><?= $slot ?></span>
+                <?php endif; ?>
             <?php endforeach; ?>
         </div>
 

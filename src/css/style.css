@@ -56,6 +56,11 @@
 }
 /*------------Index.php-----------*/
 body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
     background-color:#14161F;
     margin: 0;
     color: #F3EFE4;
@@ -157,6 +162,7 @@ body{
 }
 
 .play {
+    width: calc(100% - 2rem);
     max-width: 38rem;
     margin: clamp(2rem, 8vw, 6rem) auto;
     padding: 0 1rem;
@@ -212,6 +218,34 @@ body{
     background: #14161F;
     text-align: center;
     font: bold clamp(1rem, 4vw, 2rem) monospace;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tile-reveal {
+        position: relative;
+        animation: flip-tile 450ms ease-in-out var(--delay) backwards;
+    }
+
+    .tile-reveal::before {
+        content: "_";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: inherit;
+        border-radius: inherit;
+        animation: uncover-letter 450ms steps(1, end) var(--delay) both;
+    }
+
+    @keyframes flip-tile {
+        0%, 100% { transform: perspective(24rem) rotateX(0); }
+        50% { transform: perspective(24rem) rotateX(90deg); }
+    }
+
+    @keyframes uncover-letter {
+        0% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+    }
 }
 
 .missed-letters {
@@ -282,7 +316,8 @@ body{
 /*------------Rules.php-----------*/
 
 .how_to_play{
-    max-width: 800;
+    width: calc(100% - 2rem);
+    max-width: 800px;
     margin: 0 auto;
     padding: 0 16px 56px;
     font-family: system-ui, sans-serif;
@@ -409,6 +444,7 @@ body{
 }
 /* Login and registration */
 .auth-wrap {
+    width: calc(100% - 2rem);
     max-width: 28rem;
     margin: clamp(2rem, 8vw, 6rem) auto;
     padding: 0 1rem;

@@ -22,5 +22,4 @@
         </p>
     </section>
 </main>
-</body>
-</html>
+<?php require __DIR__ . '/../footer.php'; ?>
