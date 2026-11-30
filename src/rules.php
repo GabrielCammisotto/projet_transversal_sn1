@@ -15,7 +15,7 @@
             <li><strong style="color: #ffa600">Medium</strong>: Trickier words and only 1 letter revealed.</li>
             <li><strong style='color: #ff0000'>Hard</strong>: The hardest words and no letters revealed.</li>
         </ul>
-        <p>Whatever the level, you start with <strong>7 lives</strong>.</p>
+        <p>Whatever dd the level, you start with <strong>7 lives</strong>.</p>
         <p>When a revealed letter appears several times in the word, all of them are shown.</p>
         <p class='exemple'>example: the word is <strong>CROCODILE</strong> and the letter O is revealed: <code>_ _ O _ O _ _ _ _</code></p>
     </section>
@@ -70,7 +70,4 @@
     <section class ="rules_btn">
         <a href="./index.php" class="btn">Start a game</a>        
     </section>
-
-
-</body>
-</html>
+<?php include("footer.php")?>
