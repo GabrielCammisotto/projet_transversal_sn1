@@ -24,6 +24,11 @@
     font-size: 30px ;
     font-weight: 700;
 }
+.title a{
+    text-decoration: none;
+    color: inherit;
+    
+}
 .option_bar {
     margin-left: auto;
 }
@@ -51,6 +56,11 @@
 }
 /*------------Index.php-----------*/
 body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
     background-color:#14161F;
     margin: 0;
     color: #F3EFE4;
@@ -151,8 +161,8 @@ body{
     color:#1F1400;
 }
 
-/* Play */
 .play {
+    width: calc(100% - 2rem);
     max-width: 38rem;
     margin: clamp(2rem, 8vw, 6rem) auto;
     padding: 0 1rem;
@@ -210,8 +220,72 @@ body{
     font: bold clamp(1rem, 4vw, 2rem) monospace;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .tile-reveal {
+        position: relative;
+        animation: flip-tile 450ms ease-in-out var(--delay) backwards;
+    }
+
+    .tile-reveal::before {
+        content: "_";
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: inherit;
+        border-radius: inherit;
+        animation: uncover-letter 450ms steps(1, end) var(--delay) both;
+    }
+
+    @keyframes flip-tile {
+        0%, 100% { transform: perspective(24rem) rotateX(0); }
+        50% { transform: perspective(24rem) rotateX(90deg); }
+    }
+
+    @keyframes uncover-letter {
+        0% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+    }
+}
+
 .missed-letters {
     margin: 0 0 1.75rem;
+}
+
+.confetti {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .confetti {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .confetti span {
+        position: absolute;
+        top: -1rem;
+        width: .5rem;
+        height: .85rem;
+        border-radius: 2px;
+        background: #F2C14E;
+        animation: confetti-fall 2s ease-in var(--delay) both;
+    }
+
+    .confetti span:nth-child(3n + 1) { background: #69DCCB; }
+    .confetti span:nth-child(3n + 2) { background: #FF879A; }
+
+    @keyframes confetti-fall {
+        80% { opacity: 1; }
+        to {
+            transform: translate(var(--drift), calc(100vh + 2rem)) rotate(var(--spin));
+            opacity: 0;
+        }
+    }
 }
 
 .guess-form, .game-result {
@@ -236,6 +310,17 @@ body{
     text-align: center;
     text-transform: uppercase;
     font: bold 1.25rem monospace;
+}
+
+.guess-controls input[name="guess"] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding-inline: .75rem;
+    text-align: left;
+}
+
+.guess-form + .guess-form {
+    margin-top: 1.25rem;
 }
 
 .game-action {
@@ -274,4 +359,200 @@ body{
         padding: 0;
         margin: 0;
     }
+}
+/*------------Rules.php-----------*/
+
+.how_to_play{
+    width: calc(100% - 2rem);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px 56px;
+    font-family: system-ui, sans-serif;
+}
+.intro{
+    text-align: center;
+    padding: 56px 0 32px;
+}
+.intro h1{
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+.intro p{
+    margin: 16px 0 0;
+    color: #B4B6C2;
+    font-size: 18px;
+}
+.rules_section{
+    background: #1E2130;
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin-bottom: 20px;
+}
+.rules_section h2{
+    margin: 0 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #F2C14E;
+}
+.rules_section h3{
+    margin: 24px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.rules_section p{
+    color: #B4B6C2;
+    line-height: 1.5;
+}
+.rules_list{
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+    color: #B4B6C2;
+}
+.rules_list strong,
+.rules_section p strong{
+    color: #F3EFE4;
+}
+.rules_table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+.rules_table th,
+.rules_table td{
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #2A2E3F;
+}
+.rules_table th{
+    color: #F2C14E;
+    font-weight: 700;
+}
+.example{
+    background: #14161F;
+    border-radius: 12px;
+    padding: 16px;
+}
+.example code{
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F3EFE4;
+}
+.rules_btn{
+    text-align: center;
+    margin-top: 32px;
+}
+.rules_btn .btn{
+    background: #F2C14E;
+    color: #2A2E3F;
+    font-weight: 800;
+    font-size: large;
+    text-decoration: none;
+}
+.rules_btn .btn:hover{
+    background-color: #FFD36E;
+}
+/*------------Footer.php-----------*/
+.footer{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 56px;
+    padding: 10px 24px;
+    background-color: #2A2E3F;
+    border-top: 1px solid #808080;
+    font-family: system-ui, sans-serif;
+    color: #F3EFE4;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.brand img{
+    width: 22px;
+    height: auto;
+}
+.footer .accent{
+    color: #F2C14E;
+}
+.footer_copy{
+    margin: 0;
+    font-size: 13px;
+    color: #B4B6C2;
+}
+/* Login and registration */
+.auth-wrap {
+    width: calc(100% - 2rem);
+    max-width: 28rem;
+    margin: clamp(2rem, 8vw, 6rem) auto;
+    padding: 0 1rem;
+    font-family: system-ui, sans-serif;
+}
+
+.auth-card {
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border: 1px solid #414559;
+    border-radius: 24px;
+    background: #1E2130;
+}
+
+.auth-card h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.auth-form {
+    display: grid;
+    gap: .5rem;
+}
+
+.auth-form label {
+    font-weight: 600;
+}
+
+.auth-form input {
+    min-width: 0;
+    margin-bottom: .75rem;
+    padding: .75rem 1rem;
+    border: 1px solid #82869A;
+    border-radius: 8px;
+    background: #14161F;
+    color: inherit;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.auth-card :focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 3px;
+}
+
+.auth-form .form-error {
+    margin: 0 0 .75rem;
+    padding: .75rem 1rem;
+    border-left: 3px solid #FFA9A9;
+    background: #39242D;
+    color: #FFDADA;
+}
+
+.auth-switch {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    color: #B4B6C2;
+}
+
+.auth-switch a {
+    color: #F2C14E;
+    text-underline-offset: .2em;
 }

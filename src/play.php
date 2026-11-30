@@ -1,5 +1,7 @@
 <?php
-session_start();
+
+require_once("config.php");
+
 $MAX_ERRORS = 7; 
 $words = [
     0 => ["LINUX", "NIXOS"],
@@ -30,6 +32,7 @@ function newGame($diff, $words)
 
 
 
+$previouslyFound = $_SESSION['found'];
 if (isset($_POST['letter'])) {
     $letter = strtoupper($_POST['letter']);
 
@@ -77,8 +80,8 @@ for ($i = 0; $i < strlen($word); $i++) {
 
 $lost       = (($_SESSION["attempt"] ?? 0) >= $MAX_ERRORS);
 $finished   = $won || $lost;
-require __DIR__ . '/header.php';
 ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="play">
     <section class="game-card" aria-labelledby="game-title">
         <div class="game-heading">
@@ -87,8 +90,14 @@ require __DIR__ . '/header.php';
         </div>
 
         <div class="word-slots" role="group" aria-label="Word">
+            <?php $revealDelay = 0; ?>
             <?php foreach (explode(' ', trim($display)) as $slot): ?>
-                <span><?= $slot ?></span>
+                <?php if ($slot !== '_' && !in_array($slot, $previouslyFound, true)): ?>
+                    <span class="tile-reveal" style="--delay: <?= $revealDelay ?>ms"><?= $slot ?></span>
+                    <?php $revealDelay += 100; ?>
+                <?php else: ?>
+                    <span><?= $slot ?></span>
+                <?php endif; ?>
             <?php endforeach; ?>
         </div>
 
@@ -100,6 +109,13 @@ require __DIR__ . '/header.php';
             <div class="game-result">
                 <?php if ($won): ?>
                     <p>Congratulations, you won!</p>
+                    <?php if (array_diff(str_split($word), $previouslyFound)): ?>
+                        <div class="confetti" aria-hidden="true">
+                            <?php for ($piece = 0; $piece < 256; $piece++): ?>
+                                <span style="left: <?= mt_rand(0, 100) ?>%; --drift: <?= mt_rand(-80, 80) ?>px; --spin: <?= mt_rand(-540, 540) ?>deg; --delay: <?= mt_rand(0, 450) ?>ms"></span>
+                            <?php endfor; ?>
+                        </div>
+                    <?php endif; ?>
                 <?php else: ?>
                     <p>You lost! The word was <strong><?= $word ?></strong>.</p>
                 <?php endif; ?>
@@ -112,10 +128,15 @@ require __DIR__ . '/header.php';
                     <input id="letter" type="text" name="letter" maxlength="1" 
                            autocomplete="off" autocapitalize="characters" autofocus>
                     <button type="submit" class="game-action">Submit</button>
+                </div>
             </form>
+
             <form method="post" class="guess-form">
-                <input type="text" name="guess" size="64" placeholder="Guess the word">
-                <button type="submit" class = "game-action">Guess</button>
+                <label for="word-guess">Guess the word</label>
+                <div class="guess-controls">
+                    <input id="word-guess" type="text" name="guess" autocomplete="off">
+                    <button type="submit" class="game-action">Guess</button>
+                </div>
             </form>
         <?php endif; ?>
         <?php if ($finished): ?>
@@ -126,5 +147,4 @@ require __DIR__ . '/header.php';
     <?php endif; ?>
     </section>
 </main>
-</body>
-</html>
+<?php include("footer.php")?>
