@@ -12,13 +12,13 @@ if (!isset($_SESSION['word']) || isset($_GET['diff']) || isset($_GET['new'])) {
 
 	$diff = isset($_GET['diff']) ? (int) $_GET['diff'] : 1;
 
-	newGame($diff, $words);
+	newGame($diff, $words, $dbh);
 	$_SESSION["diff"] = $diff;
 	header("Location: play.php");
 	exit;
 }
 
-function newGame($diff, $words)
+function newGame($diff, $words, $dbh)
 {
 	$word = $words[$diff][rand(0, count($words[$diff]) - 1)];
 	$_SESSION['word']    = $word;
@@ -26,11 +26,16 @@ function newGame($diff, $words)
 	$_SESSION['missed']  = [];
 	$_SESSION["attempt"] = 0;
 
+	// create game in db
+	$stmt = $dbh->prepare('INSERT INTO games (user_id, word_id, difficulty_id, attempts, victory, points) VALUES (?, ?, ?, ?, ?, ?)');
+	$stmt->execute([$_SESSION["user_id"], 0, $diff, 0, NULL, 0]);
+
+	// get game_id to store guesses
+	$stmt = $dbh->prepare('SELECT id FROM games WHERE user_id = ? ORDER BY created_at DESC LIMIT 1');
+	$stmt->execute([$_SESSION["user_id"]]);
+
+	$_SESSION["game_id"] = $stmt->fetch(PDO::FETCH_ASSOC)["id"];
 }
-
-
-
-
 
 $previouslyFound = $_SESSION['found'];
 if (isset($_POST['letter'])) {
@@ -47,6 +52,9 @@ if (isset($_POST['letter'])) {
 			$_SESSION['missed'][] = $letter;
 			$_SESSION["attempt"] += 1;
 		}
+
+		$stmt = $dbh->prepare('INSERT INTO guesses (game_id, guess) VALUES (?, ?)');
+		$stmt->execute([$_SESSION["game_id"], $letter]);
 	}
 }
 
@@ -60,6 +68,8 @@ if (isset($_POST['guess'])) {
 			$_SESSION['missed'][] = $guess;
 			$_SESSION["attempt"] += 2;
 		}
+		$stmt = $dbh->prepare('INSERT INTO guesses (game_id, guess) VALUES (?, ?)');
+		$stmt->execute([$_SESSION["game_id"], $guess]);
 	}
 }
 
