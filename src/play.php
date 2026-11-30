@@ -1,8 +1,8 @@
 <?php
 session_start();
 $MAX_ERRORS = 7; 
-
 $mots = ["LINUX", "DISTRO", "NIXOS", "DEBIAN", "CODEBERG"];
+
 
 
 
@@ -11,7 +11,9 @@ function newGame($mots)
     $word = $mots[array_rand($mots)];       
     $_SESSION['word']    = $word;
     $_SESSION['found']   = [$word[0]];      
-    $_SESSION['missed']  = [];              
+    $_SESSION['missed']  = [];
+    $_SESSION["attempt"] = 0;
+           
 }
 
 
@@ -34,11 +36,24 @@ if (isset($_POST['letter'])) {
         if (strpos($_SESSION['word'], $letter) !== false) {
             $_SESSION['found'][] = $letter;   
         } else {
-            $_SESSION['missed'][] = $letter;  
+            $_SESSION['missed'][] = $letter;
+            $_SESSION["attempt"] += 1;
         }
     }
 }
 
+if (isset($_POST['guess'])) {
+    $guess = strtoupper(trim($_POST['guess']));
+
+    if ($guess !== "" && !in_array($guess, $_SESSION['missed'])) {
+        if ($guess === $_SESSION['word']) {
+            $_SESSION['found'] = str_split($_SESSION['word']);
+        } else {
+            $_SESSION['missed'][] = $guess;
+            $_SESSION["attempt"] += 2;
+        }
+    }
+}
 
 
 $word    = $_SESSION['word'];
@@ -55,8 +70,7 @@ for ($i = 0; $i < strlen($word); $i++) {
     }
 }
 
-$errorCount = count($_SESSION['missed']);
-$lost       = ($errorCount >= $MAX_ERRORS);
+$lost       = (($_SESSION["attempt"] ?? 0) >= $MAX_ERRORS);
 $finished   = $won || $lost;
 ?>
 <?php require __DIR__ . '/header.php'; ?>
@@ -64,7 +78,7 @@ $finished   = $won || $lost;
     <section class="game-card" aria-labelledby="game-title">
         <div class="game-heading">
             <h2 id="game-title">Hangman</h2>
-            <span class="mistakes">Mistakes <strong><?= $errorCount ?> / <?= $MAX_ERRORS ?></strong></span>
+            <span class="mistakes">Mistakes <strong><?= $_SESSION["attempt"] ?? "0" ?> / <?= $MAX_ERRORS ?></strong></span>
         </div>
 
         <div class="word-slots" role="group" aria-label="Word">
@@ -90,10 +104,13 @@ $finished   = $won || $lost;
             <form method="post" class="guess-form">
                 <label for="letter">Guess a letter</label>
                 <div class="guess-controls">
-                    <input id="letter" type="text" name="letter" maxlength="1" pattern="[A-Za-z]"
-                           autocomplete="off" autocapitalize="characters" autofocus required>
+                    <input id="letter" type="text" name="letter" maxlength="1" 
+                           autocomplete="off" autocapitalize="characters" autofocus>
                     <button type="submit" class="game-action">Submit</button>
-                </div>
+            
+            <form method="post" class="guess-form">
+                <input type="text" name="guess" size="64" placeholder="Guess the word">
+                <button type="submit" class = "game-action">Guess</button>
             </form>
         <?php endif; ?>
     </section>
