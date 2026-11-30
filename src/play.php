@@ -98,3 +98,4 @@ $finished   = $won || $lost;
         <?php endif; ?>
     </section>
 </main>
+<?php include("footer.php")?>

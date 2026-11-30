@@ -374,3 +374,36 @@ body{
 .rules_btn .btn:hover{
     background-color: #FFD36E;
 }
+/*------------Footer.php-----------*/
+.footer{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 56px;
+    padding: 10px 24px;
+    background-color: #2A2E3F;
+    border-top: 1px solid #808080;
+    font-family: system-ui, sans-serif;
+    color: #F3EFE4;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+.brand img{
+    width: 22px;
+    height: auto;
+}
+.footer .accent{
+    color: #F2C14E;
+}
+.footer_copy{
+    margin: 0;
+    font-size: 13px;
+    color: #B4B6C2;
+}
