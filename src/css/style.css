@@ -24,6 +24,11 @@
     font-size: 30px ;
     font-weight: 700;
 }
+.title a{
+    text-decoration: none;
+    color: inherit;
+    
+}
 .option_bar {
     margin-left: auto;
 }
@@ -151,7 +156,6 @@ body{
     color:#1F1400;
 }
 
-/* Play */
 .play {
     max-width: 38rem;
     margin: clamp(2rem, 8vw, 6rem) auto;
@@ -274,4 +278,99 @@ body{
         padding: 0;
         margin: 0;
     }
+}
+/*------------Rules.php-----------*/
+
+.how_to_play{
+    max-width: 800;
+    margin: 0 auto;
+    padding: 0 16px 56px;
+    font-family: system-ui, sans-serif;
+}
+.intro{
+    text-align: center;
+    padding: 56px 0 32px;
+}
+.intro h1{
+    margin: 0;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+.intro p{
+    margin: 16px 0 0;
+    color: #B4B6C2;
+    font-size: 18px;
+}
+.rules_section{
+    background: #1E2130;
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin-bottom: 20px;
+}
+.rules_section h2{
+    margin: 0 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: #F2C14E;
+}
+.rules_section h3{
+    margin: 24px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+.rules_section p{
+    color: #B4B6C2;
+    line-height: 1.5;
+}
+.rules_list{
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+    color: #B4B6C2;
+}
+.rules_list strong,
+.rules_section p strong{
+    color: #F3EFE4;
+}
+.rules_table{
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+.rules_table th,
+.rules_table td{
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #2A2E3F;
+}
+.rules_table th{
+    color: #F2C14E;
+    font-weight: 700;
+}
+.example{
+    background: #14161F;
+    border-radius: 12px;
+    padding: 16px;
+}
+.example code{
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #F3EFE4;
+}
+.rules_btn{
+    text-align: center;
+    margin-top: 32px;
+}
+.rules_btn .btn{
+    background: #F2C14E;
+    color: #2A2E3F;
+    font-weight: 800;
+    font-size: large;
+    text-decoration: none;
+}
+.rules_btn .btn:hover{
+    background-color: #FFD36E;
 }

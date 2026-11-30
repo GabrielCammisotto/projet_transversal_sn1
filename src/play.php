@@ -77,8 +77,8 @@ for ($i = 0; $i < strlen($word); $i++) {
 
 $lost       = (($_SESSION["attempt"] ?? 0) >= $MAX_ERRORS);
 $finished   = $won || $lost;
-require __DIR__ . '/header.php';
 ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="play">
     <section class="game-card" aria-labelledby="game-title">
         <div class="game-heading">
