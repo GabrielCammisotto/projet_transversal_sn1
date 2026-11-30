@@ -407,3 +407,69 @@ body{
     font-size: 13px;
     color: #B4B6C2;
 }
+/* Login and registration */
+.auth-wrap {
+    max-width: 28rem;
+    margin: clamp(2rem, 8vw, 6rem) auto;
+    padding: 0 1rem;
+    font-family: system-ui, sans-serif;
+}
+
+.auth-card {
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    border: 1px solid #414559;
+    border-radius: 24px;
+    background: #1E2130;
+}
+
+.auth-card h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -.04em;
+}
+
+.auth-form {
+    display: grid;
+    gap: .5rem;
+}
+
+.auth-form label {
+    font-weight: 600;
+}
+
+.auth-form input {
+    min-width: 0;
+    margin-bottom: .75rem;
+    padding: .75rem 1rem;
+    border: 1px solid #82869A;
+    border-radius: 8px;
+    background: #14161F;
+    color: inherit;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.auth-card :focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 3px;
+}
+
+.auth-form .form-error {
+    margin: 0 0 .75rem;
+    padding: .75rem 1rem;
+    border-left: 3px solid #FFA9A9;
+    background: #39242D;
+    color: #FFDADA;
+}
+
+.auth-switch {
+    margin: 1.5rem 0 0;
+    text-align: center;
+    color: #B4B6C2;
+}
+
+.auth-switch a {
+    color: #F2C14E;
+    text-underline-offset: .2em;
+}
