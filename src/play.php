@@ -3,11 +3,39 @@
 require_once("config.php");
 
 $MAX_ERRORS = 7; 
+/*
 $words = [
 	0 => ["LINUX", "NIXOS"],
 	1 => ["DISTRO", "DEBIAN"],
 	2 => ["CODEBERG"]
 ];
+ */
+
+$words = [
+	0 => array(),
+	1 => array(),
+	2 => array()
+];
+
+function populateWords($dbh) {
+	$words = [
+		0 => array(),
+		1 => array(),
+		2 => array()
+	];
+
+	$stmt = $dbh->prepare('SELECT * FROM words ORDER BY difficulty_id');
+	$stmt->execute();
+	$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+	foreach ($res as $value) {
+		$diff_id = $value["difficulty_id"] - 1;
+		$word = strtoupper($value["word"]);
+		$words[$diff_id] = array_merge($words[$diff_id], [$word]);
+	}
+
+	return $words;
+}
+
 if (!isset($_SESSION['word']) || isset($_GET['diff']) || isset($_GET['new'])) {
 
 	$diff = isset($_GET['diff']) ? (int) $_GET['diff'] : 1;
@@ -18,8 +46,20 @@ if (!isset($_SESSION['word']) || isset($_GET['diff']) || isset($_GET['new'])) {
 	exit;
 }
 
+function registerGuess($dbh, $guess) {
+	$stmt = $dbh->prepare('INSERT INTO guesses (game_id, guess) VALUES (?, ?)');
+	$stmt->execute([$_SESSION["game_id"], $guess]);
+}
+
+function addAttempt($dbh, $n) {
+	$_SESSION["attempt"] += $n;
+	$stmt = $dbh->prepare('UPDATE games SET attempts = ? WHERE id = ?');
+	$stmt->execute([$_SESSION["attempt"], $_SESSION["game_id"]]);
+}
+
 function newGame($diff, $words, $dbh)
 {
+	$words = populateWords($dbh);
 	$word = $words[$diff][rand(0, count($words[$diff]) - 1)];
 	$_SESSION['word']    = $word;
 	$_SESSION['found']   = [$word[0]];
@@ -50,11 +90,10 @@ if (isset($_POST['letter'])) {
 			$_SESSION['found'][] = $letter;
 		} else {
 			$_SESSION['missed'][] = $letter;
-			$_SESSION["attempt"] += 1;
+			addAttempt($dbh, 1);
 		}
 
-		$stmt = $dbh->prepare('INSERT INTO guesses (game_id, guess) VALUES (?, ?)');
-		$stmt->execute([$_SESSION["game_id"], $letter]);
+		registerGuess($dbh, $letter);
 	}
 }
 
@@ -66,10 +105,10 @@ if (isset($_POST['guess'])) {
 			$_SESSION['found'] = str_split($_SESSION['word']);
 		} else {
 			$_SESSION['missed'][] = $guess;
-			$_SESSION["attempt"] += 2;
+			addAttempt($dbh, 2);
 		}
-		$stmt = $dbh->prepare('INSERT INTO guesses (game_id, guess) VALUES (?, ?)');
-		$stmt->execute([$_SESSION["game_id"], $guess]);
+
+		registerGuess($dbh, $guess);
 	}
 }
 
@@ -90,6 +129,17 @@ for ($i = 0; $i < strlen($word); $i++) {
 
 $lost       = (($_SESSION["attempt"] ?? 0) >= $MAX_ERRORS);
 $finished   = $won || $lost;
+
+if ($lost) {
+	$stmt = $dbh->prepare('UPDATE games SET victory = FALSE WHERE id = ?');
+	$stmt->execute([$_SESSION["game_id"]]);
+}
+
+if ($won) {
+	$stmt = $dbh->prepare('UPDATE games SET victory = TRUE WHERE id = ?');
+	$stmt->execute([$_SESSION["game_id"]]);
+}
+
 ?>
 <?php require __DIR__ . '/header.php'; ?>
 <main class="play">
