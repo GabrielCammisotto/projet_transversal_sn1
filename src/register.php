@@ -68,17 +68,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $hash = password_hash($mdp, PASSWORD_DEFAULT);
             $stmt = $dbh->prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)');
             $stmt->execute([$email, $hash]);
-
             header('Location: connection.php');
             exit;
         }
     }
 }
 ?>
+<<<<<<< HEAD
 <?php require("header.php"); ?>
 <h1>Inscription</h1>
 <?php if ($message) echo "<p>" . htmlspecialchars($message) . "</p>"; ?>
 <form method="post">
+=======
+<h1>Inscription</h1>
+<?php if ($message) echo "<p>" . htmlspecialchars($message) . "</p>"; ?>
+<form method="post">
+    <input type="text" name="pseudo" placeholder="Pseudo" required>
+>>>>>>> d7211c9 (feat:started integrating db)
     <input type="email" name="email" placeholder="e-mail" required>
     <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
     <button type="submit">S'inscrire</button>
