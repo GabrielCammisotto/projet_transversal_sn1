@@ -3,13 +3,6 @@
 require_once("config.php");
 
 $MAX_ERRORS = 7; 
-/*
-$words = [
-	0 => ["LINUX", "NIXOS"],
-	1 => ["DISTRO", "DEBIAN"],
-	2 => ["CODEBERG"]
-];
- */
 
 $words = [
 	0 => array(),
@@ -27,6 +20,7 @@ function populateWords($dbh) {
 	$stmt = $dbh->prepare('SELECT * FROM words ORDER BY difficulty_id');
 	$stmt->execute();
 	$res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 	foreach ($res as $value) {
 		$diff_id = $value["difficulty_id"] - 1;
 		$word = strtoupper($value["word"]);
@@ -130,14 +124,19 @@ for ($i = 0; $i < strlen($word); $i++) {
 $lost       = (($_SESSION["attempt"] ?? 0) >= $MAX_ERRORS);
 $finished   = $won || $lost;
 
+// these 2 can probably be combined TODO
+
 if ($lost) {
-	$stmt = $dbh->prepare('UPDATE games SET victory = FALSE WHERE id = ?');
-	$stmt->execute([$_SESSION["game_id"]]);
+	$points = (int)$_SESSION["diff"] * 10 + ($MAX_ERRORS - $_SESSION["attempt"]);
+	$stmt = $dbh->prepare('UPDATE games SET victory = FALSE, points = ? WHERE id = ?');
+	$stmt->execute([$points, $_SESSION["game_id"]]);
 }
 
 if ($won) {
-	$stmt = $dbh->prepare('UPDATE games SET victory = TRUE WHERE id = ?');
-	$stmt->execute([$_SESSION["game_id"]]);
+	$points = (int)$_SESSION["diff"] * 10 + ($MAX_ERRORS - $_SESSION["attempt"]);
+	var_dump($points);
+	$stmt = $dbh->prepare('UPDATE games SET victory = TRUE, points = ? WHERE id = ?');
+	$stmt->execute([$points, $_SESSION["game_id"]]);
 }
 
 ?>
