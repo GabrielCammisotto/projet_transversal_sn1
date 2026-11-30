@@ -1,6 +1,53 @@
 <?php
 require_once 'config.php';
 
+const PASSWORD_NO_UPPER = 1 << 0;
+const PASSWORD_NO_NUM = 1 << 1;
+const PASSWORD_NO_SPECIAL = 1 << 2;
+const PASSWORD_TOO_SHORT = 1 << 3;
+
+function validateEmail($email) {
+	$i = 0;
+	$foundAt = false;
+	$foundDot = false;
+	while ($i < strlen($email)) {
+		if ($email[$i] == '@') {
+			$foundAt = true;
+		}
+		if ($email[$i] == '.' && $foundAt == true) {
+			$foundDot = true;
+		}
+		$i++;
+	}
+	return $foundDot && $foundAt;
+}
+
+function validatePassword($password) {
+	$i = 0;
+	$upper = false;
+	$num = false;
+	$special = $false;
+	$longEnough = strlen($password) >= 8;
+
+
+	while ($i < strlen($password)) {
+		if (ctype_upper($password[i])) {
+			$upper = true;
+		} else if (is_number($password[i])) {
+			$num = true;
+		} else if (preg_match('/[^a-zA-Z0-9]/', $password)) {
+			$special = true;
+		}
+	}
+
+	return (
+		($upper ? 0 : PASSWORD_NO_UPPER) |
+		($num ? 0 : PASSWORD_NO_NUM) |
+		($special ? 0 : PASSWORD_NO_SPECIAL) |
+		($longEnough? 0 : PASSWORD_TOO_SHORT)
+	);
+}
+
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -9,6 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($email == '' || $mdp == '') {
         $message = 'Veuillez remplir tous les champs.';
+	} else if (validateEmail($email) == false) {
+        $message = 'Email invalide';
     } else {
         $stmt = $dbh->prepare('SELECT id FROM users WHERE email = ?');
         $stmt->execute([$email]);
