@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 	if ($user && password_verify($_POST["password"], $user["password_hash"])) {
 		$_SESSION["user_id"] = $user["id"];
-		$_SESSION['pseudo'] = $user["email"];
+		$_SESSION['email'] = $user["email"];
 		header('Location: index.php');
 		exit;
 	}
