@@ -1,5 +1,7 @@
 <?php
-session_start();
+
+require_once("config.php");
+
 $MAX_ERRORS = 7; 
 $mots = ["LINUX", "DISTRO", "NIXOS", "DEBIAN", "CODEBERG"];
 
