@@ -18,6 +18,7 @@ function newGame($mots)
 if (!isset($_SESSION['word']) || isset($_GET['new'])) {
     newGame($mots);
     header("Location: play.php");           
+    exit;
 }
 
 
@@ -57,6 +58,7 @@ for ($i = 0; $i < strlen($word); $i++) {
 $errorCount = count($_SESSION['missed']);
 $lost       = ($errorCount >= $MAX_ERRORS);
 $finished   = $won || $lost;
+<<<<<<< HEAD
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -87,5 +89,47 @@ $finished   = $won || $lost;
     <?php if ($finished): ?>
         <p><a href="play.php?new=1">Play again</a></p>
     <?php endif; ?>
+=======
+require __DIR__ . '/header.php';
+?>
+<main class="play">
+    <section class="game-card" aria-labelledby="game-title">
+        <div class="game-heading">
+            <h2 id="game-title">Hangman</h2>
+            <span class="mistakes">Mistakes <strong><?= $errorCount ?> / <?= $MAX_ERRORS ?></strong></span>
+        </div>
+
+        <div class="word-slots" role="group" aria-label="Word">
+            <?php foreach (explode(' ', trim($display)) as $slot): ?>
+                <span><?= $slot ?></span>
+            <?php endforeach; ?>
+        </div>
+
+        <p class="missed-letters">Wrong letters
+            <strong><?= $_SESSION['missed'] ? implode(', ', $_SESSION['missed']) : 'None yet' ?></strong>
+        </p>
+
+        <?php if ($finished): ?>
+            <div class="game-result">
+                <?php if ($won): ?>
+                    <p>Congratulations, you won!</p>
+                <?php else: ?>
+                    <p>You lost! The word was <strong><?= $word ?></strong>.</p>
+                <?php endif; ?>
+                <a class="game-action" href="play.php?new=1">Play again</a>
+            </div>
+        <?php else: ?>
+            <form method="post" class="guess-form">
+                <label for="letter">Guess a letter</label>
+                <div class="guess-controls">
+                    <input id="letter" type="text" name="letter" maxlength="1" pattern="[A-Za-z]"
+                           autocomplete="off" autocapitalize="characters" autofocus required>
+                    <button type="submit" class="game-action">Submit</button>
+                </div>
+            </form>
+        <?php endif; ?>
+    </section>
+</main>
+>>>>>>> 492b2e9cf8066a7a6c4786be5fe9b1b78212bca1
 </body>
 </html>
