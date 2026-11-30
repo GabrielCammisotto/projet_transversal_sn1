@@ -252,6 +252,42 @@ body{
     margin: 0 0 1.75rem;
 }
 
+.confetti {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .confetti {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .confetti span {
+        position: absolute;
+        top: -1rem;
+        width: .5rem;
+        height: .85rem;
+        border-radius: 2px;
+        background: #F2C14E;
+        animation: confetti-fall 2s ease-in var(--delay) both;
+    }
+
+    .confetti span:nth-child(3n + 1) { background: #69DCCB; }
+    .confetti span:nth-child(3n + 2) { background: #FF879A; }
+
+    @keyframes confetti-fall {
+        80% { opacity: 1; }
+        to {
+            transform: translate(var(--drift), calc(100vh + 2rem)) rotate(var(--spin));
+            opacity: 0;
+        }
+    }
+}
+
 .guess-form, .game-result {
     padding-top: 1.25rem;
     border-top: 1px solid #414559;
@@ -274,6 +310,17 @@ body{
     text-align: center;
     text-transform: uppercase;
     font: bold 1.25rem monospace;
+}
+
+.guess-controls input[name="guess"] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding-inline: .75rem;
+    text-align: left;
+}
+
+.guess-form + .guess-form {
+    margin-top: 1.25rem;
 }
 
 .game-action {

@@ -104,6 +104,13 @@ $finished   = $won || $lost;
             <div class="game-result">
                 <?php if ($won): ?>
                     <p>Congratulations, you won!</p>
+                    <?php if (array_diff(str_split($word), $previouslyFound)): ?>
+                        <div class="confetti" aria-hidden="true">
+                            <?php for ($piece = 0; $piece < 256; $piece++): ?>
+                                <span style="left: <?= mt_rand(0, 100) ?>%; --drift: <?= mt_rand(-80, 80) ?>px; --spin: <?= mt_rand(-540, 540) ?>deg; --delay: <?= mt_rand(0, 450) ?>ms"></span>
+                            <?php endfor; ?>
+                        </div>
+                    <?php endif; ?>
                 <?php else: ?>
                     <p>You lost! The word was <strong><?= $word ?></strong>.</p>
                 <?php endif; ?>
@@ -116,10 +123,15 @@ $finished   = $won || $lost;
                     <input id="letter" type="text" name="letter" maxlength="1" 
                            autocomplete="off" autocapitalize="characters" autofocus>
                     <button type="submit" class="game-action">Submit</button>
-            
+                </div>
+            </form>
+
             <form method="post" class="guess-form">
-                <input type="text" name="guess" size="64" placeholder="Guess the word">
-                <button type="submit" class = "game-action">Guess</button>
+                <label for="word-guess">Guess the word</label>
+                <div class="guess-controls">
+                    <input id="word-guess" type="text" name="guess" autocomplete="off">
+                    <button type="submit" class="game-action">Guess</button>
+                </div>
             </form>
         <?php endif; ?>
     </section>
