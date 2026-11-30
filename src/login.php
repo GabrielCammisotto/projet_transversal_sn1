@@ -18,4 +18,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $isRegistration = false;
 $message = $erreur ?? '';
 require __DIR__ . '/partials/auth-form.php';
-?>
