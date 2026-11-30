@@ -26,18 +26,19 @@ function validatePassword($password) {
 	$i = 0;
 	$upper = false;
 	$num = false;
-	$special = $false;
+	$special = false;
 	$longEnough = strlen($password) >= 8;
 
 
 	while ($i < strlen($password)) {
-		if (ctype_upper($password[i])) {
+		if (ctype_upper($password[$i])) {
 			$upper = true;
-		} else if (is_number($password[i])) {
+		} else if (is_numeric($password[$i])) {
 			$num = true;
 		} else if (preg_match('/[^a-zA-Z0-9]/', $password)) {
 			$special = true;
 		}
+		$i++;
 	}
 
 	return (
@@ -48,16 +49,33 @@ function validatePassword($password) {
 	);
 }
 
+function passwordError($errors) {
+		if ($errors & PASSWORD_NO_UPPER) {
+			return "Majuscule requis";
+		} else if ($errors & PASSWORD_NO_NUM) {
+			return "Numero requis";
+		} else if ($errors & PASSWORD_NO_SPECIAL) {
+			return "Caractère special requis";
+		} else if ($errors & PASSWORD_TOO_SHORT) {
+			return "Mot de passe doit faire 8 char minimum";
+		} else {
+			return "Erreur inconnu";
+		}
+}
+
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email	= trim($_POST['email']);
-    $mdp	= $_POST['mot_de_passe'];
+	$errors = 0;
+    $email	= trim($_POST["email"]);
+    $mdp	= $_POST["password"];
 
     if ($email == '' || $mdp == '') {
         $message = 'Veuillez remplir tous les champs.';
 	} else if (validateEmail($email) == false) {
         $message = 'Email invalide';
+	} else if (($errors = validatePassword($mdp)) != 0) {
+		$message = passwordError($errors);
     } else {
         $stmt = $dbh->prepare('SELECT id FROM users WHERE email = ?');
         $stmt->execute([$email]);
@@ -79,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <?php if ($message) echo "<p>" . htmlspecialchars($message) . "</p>"; ?>
 <form method="post">
     <input type="email" name="email" placeholder="e-mail" required>
-    <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+    <input type="password" name="password" placeholder="Mot de passe" required>
     <button type="submit">S'inscrire</button>
 </form>
 <p><a href="connection.php">Déjà un compte ? Se connecter</a></p>
