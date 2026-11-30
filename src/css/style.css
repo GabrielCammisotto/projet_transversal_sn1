@@ -24,6 +24,11 @@
     font-size: 30px ;
     font-weight: 700;
 }
+.title a{
+    text-decoration: none;
+    color: inherit;
+    
+}
 .option_bar {
     margin-left: auto;
 }
