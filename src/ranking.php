@@ -67,7 +67,7 @@ function display_scores($res) {
 		$class = ($_SESSION["user_id"] == $entry->user_id) ? "highlight;" : "";
 		echo "
 		<tr class='" . $class . "'>
-			<td>". $entry->user_id . "</td>
+			<td>". $entry->email. "</td>
 			<td>" . $entry->points . "</td>
 		</tr>
 		";
