@@ -16,7 +16,7 @@
                 <ul>
                     <li><a href="./index.php">Home</a></li>
                     <li><a href="./rules.php">how to play</a></li>
-                    <li><a href="./ranking.php">ranking list</a></li>
+                    <li><a href="./ranking.php">ranking</a></li>
                     <?php if (isset($_SESSION["user_id"])): ?>
                         <li><a href="./sign_out.php" class="bouton_nav">logout</a></li>
                     <?php else :?>
