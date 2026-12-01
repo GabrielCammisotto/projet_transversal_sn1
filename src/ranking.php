@@ -61,6 +61,10 @@ function display_scores($res) {
 	}
 
 
+	usort($scores->scores, function (ScoreEntry $a, ScoreEntry $b): int {
+		return ((int) $b->points <=> (int) $a->points) ?: strcmp($a->email, $b->email);
+	});
+
 	// display the table
 	// TODO styling
 	foreach ($scores->scores as $entry) {
@@ -74,7 +78,7 @@ function display_scores($res) {
 	}
 }
 
-$stmt = $dbh->prepare('SELECT users.email, games.user_id, games.points FROM games JOIN users ON games.user_id=users.id;');
+$stmt = $dbh->prepare('SELECT users.email, games.user_id, games.points FROM games JOIN users ON games.user_id=users.id');
 $stmt->execute();
 $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
