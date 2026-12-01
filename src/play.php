@@ -21,11 +21,20 @@ if (!isset($_SESSION['word']) || isset($_GET['diff']) || isset($_GET['new'])) {
 function newGame($diff, $words)
 {
     $word = $words[$diff][rand(0, count($words[$diff]) - 1)];
-    $_SESSION['word']    = $word;
-    $_SESSION['found']   = [$word[0]];      
+    $_SESSION['word']    = $word;   
     $_SESSION['missed']  = [];
     $_SESSION["attempt"] = 0;
-           
+    if ($diff == 0 ) {
+        $letters = str_split($word);
+        $keys = array_rand($letters, 2);
+        $_SESSION['found'] = [$letters[$keys[0]], $letters[$keys[1]]];
+    }
+    elseif ($diff == 1){
+        $_SESSION['found'] = [$word[random_int(0, strlen($word) - 1)]];
+    }
+    elseif ($diff == 2){
+        $_SESSION['found'] = [];
+    }       
 }
 
 
