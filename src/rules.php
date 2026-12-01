@@ -44,20 +44,24 @@
         <p>The harder the level, the more points you can win, and the more you can lose.</p>
 
         <ul class="rules_list">
-            <li><strong>Easy:</strong> you win 10 points, or lose 5 points.</li>
-            <li><strong>Medium:</strong> you win 20 points, or lose 10 points.</li>
-            <li><strong>Hard:</strong> you win 30 points, or lose 15 points.</li>
+            <li><strong>Easy:</strong> you win no points but you lose nothing. You can only gain points with the bonuses</li>
+            <li><strong>Medium:</strong> you win 10 points, or lose 10 points.</li>
+            <li><strong>Hard:</strong> you win 20 points, or lose 20 points.</li>
         </ul>
 
         <h3>Bonus</h3>
         <ul class="rules_list">
-            <li><strong>+2 points</strong> for each life you have left when you win.</li>
-            <li><strong>+10 points</strong> if you win by guessing the whole word.</li>
+            <li><strong>+1 points</strong> for each life you have left when you win.</li>
+            <li><strong>+10 points</strong> if you win by guessing the whole word. ##TODO pas implémenter##</li>
         </ul>
 
-        <p class="example"> #TODO
+        <p class="example">
             Example: you win a Medium game with 4 lives left by guessing the whole word.<br>
-            20 + (4 × 2) + 10 = <strong>38 points</strong>
+            10 + 4 + 10 = <strong>you win 24 points</strong>
+        </p>
+        <p class="example">
+            Example: you lose an hard game <br>
+            <strong>you lose 20 points</strong>
         </p>
     </section>
 
