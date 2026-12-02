@@ -154,7 +154,6 @@ if ($lost) {
 
 if ($won) {
 	$points = (int)$_SESSION["diff"] * 10 + ($MAX_ERRORS - $_SESSION["attempt"]);
-	var_dump($points);
 	$stmt = $dbh->prepare('UPDATE games SET victory = TRUE, points = ? WHERE id = ?');
 	$stmt->execute([$points, $_SESSION["game_id"]]);
 }
