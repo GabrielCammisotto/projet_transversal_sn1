@@ -556,3 +556,50 @@ body{
     color: #F2C14E;
     text-underline-offset: .2em;
 }
+/*------------Ranking-----------*/
+table{
+    width: 100%;
+    max-width: 700px;
+    margin: 56px auto;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #1E2130;
+    border-radius: 24px;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+}
+th{
+    padding: 18px 24px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #F2C14E;
+    border-bottom: 2px solid #2A2E3F;
+}
+td{
+    padding: 14px 24px;
+    color: #F3EFE4;
+    border-bottom: 1px solid #2A2E3F;
+}
+th:last-child,
+td:last-child{
+    text-align: right;
+}
+td:last-child{
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+tr:last-child td{
+    border-bottom: none;
+}
+tr:hover td{
+    background: #252938;
+}
+tr.highlight td{
+    background: #3A3320;
+    color: #F2C14E;
+    font-weight: 700;
+}

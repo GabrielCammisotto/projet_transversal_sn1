@@ -68,7 +68,7 @@ function display_scores($res) {
 	// display the table
 	// TODO styling
 	foreach ($scores->scores as $entry) {
-		$class = ($_SESSION["user_id"] == $entry->user_id) ? "highlight;" : "";
+		$class = ($_SESSION["user_id"] == $entry->user_id) ? "highlight" : "";
 		echo "
 		<tr class='" . $class . "'>
 			<td>". $entry->email. "</td>
