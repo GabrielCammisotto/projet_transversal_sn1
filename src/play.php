@@ -70,7 +70,7 @@ function newGame($diff, $words, $dbh)
 
 	$_SESSION["game_id"] = $stmt->fetch(PDO::FETCH_ASSOC)["id"];
     $word = $words[$diff][rand(0, count($words[$diff]) - 1)];
-    $_SESSION['word']    = $word;   
+    $_SESSION['word']    = $word;
     $_SESSION['missed']  = [];
     $_SESSION["attempt"] = 0;
     if ($diff == 0 ) {
@@ -83,7 +83,7 @@ function newGame($diff, $words, $dbh)
     }
     elseif ($diff == 2){
         $_SESSION['found'] = [];
-    }       
+    }
 }
 
 $previouslyFound = $_SESSION['found'];
