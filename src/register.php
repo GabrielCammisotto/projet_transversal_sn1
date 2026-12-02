@@ -91,13 +91,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+$isRegistration = true;
+$message = $erreur ?? '';
+require __DIR__ . '/partials/auth-form.php';
 ?>
-<?php require("header.php"); ?>
-<h1>Inscription</h1>
-<?php if ($message) echo "<p>" . htmlspecialchars($message) . "</p>"; ?>
-<form method="post">
-    <input type="email" name="email" placeholder="e-mail" required>
-    <input type="password" name="password" placeholder="Mot de passe" required>
-    <button type="submit">S'inscrire</button>
-</form>
-<p><a href="connection.php">Déjà un compte ? Se connecter</a></p>
