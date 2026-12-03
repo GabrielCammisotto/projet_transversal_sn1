@@ -521,7 +521,8 @@ body{
     font-weight: 600;
 }
 
-.auth-form input {
+.auth-form input,
+.admin-dialog select {
     min-width: 0;
     margin-bottom: .75rem;
     padding: .75rem 1rem;
@@ -602,4 +603,144 @@ tr.highlight td{
     background: #3A3320;
     color: #F2C14E;
     font-weight: 700;
+}
+
+/* Admin */
+.admin-page {
+    width: min(72rem, calc(100% - 2rem));
+    margin: clamp(2rem, 6vw, 5rem) auto;
+    font-family: system-ui, sans-serif;
+}
+
+.admin-page h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -.04em;
+}
+
+.admin-lists {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.admin-panel {
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid #414559;
+    border-radius: 24px;
+    background: #1E2130;
+}
+
+.admin-players {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 48rem) {
+    .admin-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.admin-page h2 {
+    margin: 0 0 1rem;
+    color: #F2C14E;
+    font-size: 1.5rem;
+}
+
+.admin-panel h2 span {
+    margin-left: .35rem;
+    color: #B4B6C2;
+    font-size: 1rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-list {
+    max-height: 24rem;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.admin-list li {
+    display: flex;
+    align-items: center;
+    gap: clamp(.5rem, 2vw, 1.25rem);
+    padding: .75rem .25rem;
+    border-top: 1px solid #414559;
+    overflow-wrap: anywhere;
+}
+
+.player-score, .word-difficulty {
+    margin-left: auto;
+    color: #B4B6C2;
+    text-align: right;
+}
+
+.player-score {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-edit, .admin-add, .admin-cancel, .admin-delete {
+    padding: .5rem 1rem;
+    border: 1px solid #82869A;
+    border-radius: 999px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-add {
+    margin-top: 1rem;
+    border-color: #F2C14E;
+    color: #F2C14E;
+}
+
+.admin-list[aria-labelledby="difficulties-title"] .admin-delete-form {
+    margin-inline-start: auto;
+}
+
+.admin-delete {
+    color: #FFA9A9;
+    border-color: currentColor;
+}
+
+.admin-delete:hover {
+    background: #39242D;
+}
+
+.admin-edit:hover, .admin-add:hover, .admin-cancel:hover {
+    background: #2A2E3F;
+}
+
+.admin-page :focus-visible {
+    outline: 2px solid #F2C14E;
+    outline-offset: 2px;
+}
+
+.admin-empty, #points-player {
+    color: #B4B6C2;
+    overflow-wrap: anywhere;
+}
+
+.admin-dialog {
+    box-sizing: border-box;
+    width: min(28rem, calc(100% - 2rem));
+    color: #F3EFE4;
+}
+
+.admin-dialog::backdrop {
+    background: rgb(10 12 20 / 75%);
+}
+
+.admin-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: .75rem;
 }
