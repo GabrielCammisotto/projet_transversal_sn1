@@ -1,6 +1,7 @@
 <?php
 
 require_once("config.php");
+include_once("utils.php");
 
 function add_difficulty($dbh, $name) {
 	$stmt = $dbh->prepare("INSERT INTO difficulties (name) VALUES (?)");
@@ -35,8 +36,14 @@ function delete_difficulty($dbh, $difficultyId) {
 	$stmt->execute([$difficultyId]);
 }
 
+
 if (!isset($_SESSION["user_id"])) {
 	header('Location: login.php');
+	exit;
+}
+
+if (!is_admin($dbh, $_SESSION["user_id"])) {
+	header('Location: index.php');
 	exit;
 }
 

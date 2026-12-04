@@ -1,4 +1,7 @@
-<?php require_once "config.php" ?>
+<?php
+require_once "config.php";
+include_once "utils.php";
+?>
 <!DOCTYPE html>
 <html lang="en" >
 <head>
@@ -15,6 +18,9 @@
             <section class="option_bar">
                 <ul>
                     <li><a href="./index.php">Home</a></li>
+                    <?php if (is_admin($dbh, $_SESSION["user_id"] ?? '')): ?>
+                        <li><a href="./admin.php">admin</a></li>
+					<?php endif ; ?>
                     <li><a href="./rules.php">how to play</a></li>
                     <li><a href="./ranking.php">ranking</a></li>
                     <?php if (isset($_SESSION["user_id"])): ?>
