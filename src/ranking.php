@@ -78,6 +78,11 @@ function display_scores($res) {
 	}
 }
 
+if (!isset($_SESSION["user_id"])) {
+	header('Location: login.php');
+	exit;
+}
+
 $stmt = $dbh->prepare('SELECT users.email, games.user_id, games.points FROM games JOIN users ON games.user_id=users.id');
 $stmt->execute();
 $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
