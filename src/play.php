@@ -60,11 +60,9 @@ function newGame($diff, $words, $dbh)
 	$_SESSION['missed']  = [];
 	$_SESSION["attempt"] = 0;
 
-	// create game in db
 	$stmt = $dbh->prepare('INSERT INTO games (user_id, word_id, difficulty_id, attempts, victory, points) VALUES (?, ?, ?, ?, ?, ?)');
 	$stmt->execute([$_SESSION["user_id"], 0, $diff, 0, NULL, 0]);
 
-	// get game_id to store guesses
 	$stmt = $dbh->prepare('SELECT id FROM games WHERE user_id = ? ORDER BY created_at DESC LIMIT 1');
 	$stmt->execute([$_SESSION["user_id"]]);
 
@@ -107,11 +105,11 @@ if (isset($_POST['letter'])) {
 }
 
 if (isset($_POST['guess'])) {
-	$guess = strtoupper(trim($_POST['guess']));
+	$guess = strtoupper(trim(htmlspecialchars($_POST['guess'])));
 
 	if ($guess !== "" && !in_array($guess, $_SESSION['missed'])) {
 		if ($guess === $_SESSION['word']) {
-			$_SESSION['found'] = str_split($_SESSION['word']);
+			$_SESSION['found'] = str_split(htmlspecialchars($_SESSION['word']));
 		} else {
 			$_SESSION['missed'][] = $guess;
 			addAttempt($dbh, 2);
@@ -198,7 +196,7 @@ if ($won) {
 			<form method="post" class="guess-form">
 				<label for="letter">Guess a letter</label>
 				<div class="guess-controls">
-					<input id="letter" type="text" name="letter" maxlength="1" 
+					<input id="letter" type="text" name="letter" maxlength="1"
 						   autocomplete="off" autocapitalize="characters" autofocus>
 					<button type="submit" class="game-action">Submit</button>
 				</div>
@@ -207,7 +205,7 @@ if ($won) {
 			<form method="post" class="guess-form">
 				<label for="word-guess">Guess the word</label>
 				<div class="guess-controls">
-					<input id="word-guess" type="text" name="guess" autocomplete="off">
+					<input id="word-guess" type="text" name="guess" autocomplete="off" maxlength="10">
 					<button type="submit" class="game-action">Guess</button>
 				</div>
 			</form>
