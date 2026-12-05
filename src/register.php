@@ -67,8 +67,8 @@ $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$errors = 0;
-    $email	= trim($_POST["email"]);
-    $mdp	= $_POST["password"];
+    $email	= trim(htmlspecialchars($_POST["email"]));
+    $mdp	= htmlspecialchars($_POST["password"]);
 
     if ($email == '' || $mdp == '') {
         $message = 'Veuillez remplir tous les champs.';
