@@ -90,20 +90,25 @@ body{
     color: #F2C14E;
 }
 .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    grid-auto-rows: 1fr;
+    gap: 20px;
+    width: min(75rem, calc(100% - 2rem));
+    margin-inline: auto;
+}
+.cards > form {
     display: flex;
     flex-direction: column;
-    align-items: center;  
-    gap: 20px;      
-    text-align: center;
-}
-.cards .easy ,
-.cards .medium,
-.cards .hard{
+    align-items: flex-start;
     background: #1E2130;
     border: 4px solid #1E2130 ;
     border-radius: 24px;
-    padding: 32px 14px;
+    padding: 24px;
     margin: 0;
+}
+.cards .btn {
+    margin-top: auto;
 }
 .cards p{
     font-family: system-ui,sans-serif;
@@ -130,35 +135,32 @@ body{
     transition: background-color 0.5s;
 }
 
-.easy .btn {
-    background: #00FF00;
-    font-size:large;
-    font-weight:800;
-    
+.cards {
+    --accent: #F2C14E;
+    --accent-hover: #FFD36E;
 }
-.easy .btn:hover{
-    background-color: #00C200;
-    color:#0A1F10;
+.cards .easy {
+    --accent: #00FF00;
+    --accent-hover: #00C200;
 }
-.medium .btn {
-    background: #ffa600;
-    font-size:large;
-    font-weight:800;
-    
+.cards .medium {
+    --accent: #ffa600;
+    --accent-hover: #D98D00;
 }
-.medium .btn:hover{
-    background-color: #D98D00;
-    color:#1F1400;
+.cards .hard {
+    --accent: #ff0000;
+    --accent-hover: #C40000;
 }
-.hard .btn {
-    background: #ff0000;
-    font-size:large;
-    font-weight:800;
-    
+.cards h2 {
+    color: var(--accent);
 }
-.hard .btn:hover{
-    background-color: #C40000;
-    color:#1F1400;
+.cards .btn {
+    background: var(--accent);
+    font-size: large;
+    font-weight: 800;
+}
+.cards .btn:hover {
+    background: var(--accent-hover);
 }
 
 .play {
