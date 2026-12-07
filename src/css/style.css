@@ -746,3 +746,9 @@ tr.highlight td{
     flex-wrap: wrap;
     gap: .75rem;
 }
+
+.img_prog {
+    position: absolute;
+    bottom: -50;
+    left: 0;
+}
