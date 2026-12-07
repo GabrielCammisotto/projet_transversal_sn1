@@ -190,7 +190,8 @@ unset($_SESSION['word'], $_SESSION['found'], $_SESSION['missed'], $_SESSION['dif
 				<?php else: ?>
 					<p>You lost! The word was <strong><?= htmlspecialchars($word) ?></strong>.</p>
 				<?php endif; ?>
-				<a class="game-action" href="play.php?diff=<?= $diff ?>">Play again</a>
+				<a class="game-action" href="play.php?diff=<?= $diff ?>">Play again</a> 
+				<a class="game-action" href="index.php?diff<?= $diff ?>">Change difficulty</a>
 			</div>
 		<?php else: ?>
 			<form method="post" class="guess-form">
@@ -210,12 +211,7 @@ unset($_SESSION['word'], $_SESSION['found'], $_SESSION['missed'], $_SESSION['dif
 				</div>
 			</form>
 		<?php endif; ?>
-		<?php if ($finished): ?>
-		<p>
-			<a href="play.php?diff=<?= $diff ?>">Play again</a> |
-			<a href="index.php">Change difficulty</a>
-		</p>
-	<?php endif; ?>
+
 	</section>
 </main>
 <?php include("footer.php")?>
