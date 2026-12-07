@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="Hangman, 7 mistakes out of 7">
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 230H150M70 230V20" stroke="#B4B6C2"/>
+  <path d="M70 20H170M70 60L110 20" stroke="#B4B6C2"/>
+  <path d="M170 20V52" stroke="#F2C14E"/>
+  <circle cx="170" cy="72" r="20" stroke="#F3EFE4"/>
+  <path d="M170 92V160" stroke="#F3EFE4"/>
+  <path d="M170 110L140 138M170 110L200 138" stroke="#F3EFE4"/>
+  <path d="M170 160L144 200M170 160L196 200" stroke="#F3EFE4"/>
+  </g>
+</svg>

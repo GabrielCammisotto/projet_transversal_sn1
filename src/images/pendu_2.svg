@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="Hangman, 2 mistakes out of 7">
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M30 230H150M70 230V20" stroke="#B4B6C2"/>
+  <path d="M70 20H170M70 60L110 20" stroke="#B4B6C2"/>
+  </g>
+</svg>
