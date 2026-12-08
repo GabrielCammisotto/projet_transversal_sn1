@@ -23,8 +23,8 @@ if (!isset($_SESSION['game_id']) || isset($_GET['diff']) || isset($_GET['new']))
 	<main class="play">
 		<section class="game-card">
 			<h2>No words available for this difficulty</h2>
-			<a class="game-action" href="index.php">Choose another difficulty</a>
-		</section>
+			<a class="game-action" href="index.php">Choose another difficulty </a>
+		</section> 
 	</main>
 	<?php
 	require __DIR__ . '/footer.php';
