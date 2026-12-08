@@ -2,29 +2,48 @@
 icon: lucide/package-plus
 ---
 
-# Install
+# Installation
 
-It is up to the site administrator to choose which server and DB they wish to use. We based the project on mariadb with the default PHP server.
+Run the commands from the repository root. You need a running MariaDB server and client, plus PHP 8 or later with the CLI, sessions, ctype and the PDO MySQL driver. Run `php -v` and `php -m` to check your PHP installation.
 
-!!! warning "PHP Security"
+## Create the local database
 
-	We do not recommend deploying PHP to a production environment due to security concerns such as PHP2SHELL which you can read about [here](https://www.php2shell.com/)
+The dump includes the schema, words, difficulties, accounts and game history. **Import it into a fresh database.** It drops and recreates the five game tables. If you already have a database called `pendu`, use a different name for this installation and set that name in the PHP connection.
 
-If you intend to use a database that does not rely on mysql you will most certainly need to adapt the request in order to work with the system you chose. Database related settings such as host, user and password can be configured in `src/config.php`. The database can be configured using the dump provided in `db/database.sql` if you are using mariadb it would look something like this:
+Start the MariaDB client from the repository root with an account that can create a database, for example `mariadb -u root -p`. At the MariaDB prompt, run:
 
-``` sh
-mariadb -u root -p pendu < db/database.sql
+```sql
+CREATE DATABASE pendu CHARACTER SET utf8mb4;
+USE pendu;
+SOURCE db/database.sql;
+SELECT w.word, d.name FROM words AS w JOIN difficulties AS d ON d.id = w.difficulty_id LIMIT 5;
 ```
 
+The query should return playable words and their difficulty names. In `src/config.php`, set the PDO connection's host, database name, username and password to match your local MariaDB account. The application reads these values on every page.
 
-### Nix
+## Start the game
 
-if you are using `nix` and have [flakes](https://wiki.nixos.org/wiki/Flakes) enabled you can use the following to start the app and docs respectively
+```sh
+php -S 127.0.0.1:8000 -t src
+```
+
+Open [the local game](http://127.0.0.1:8000). Choose **login → S’inscrire** to create a player account. Use at least eight characters with an uppercase letter, a digit and a special character such as `!`. On this branch, successful registration redirects to the missing `connection.php` page. Open [the login page](http://127.0.0.1:8000/login.php) and sign in with the account you just created. Choose **Play** under a difficulty to see the first board.
+
+## Preview the documentation
+
+With uv installed, run the preview on port 8001 so it can sit alongside the game:
+
+```sh
+uvx zensical serve --dev-addr 127.0.0.1:8001
+```
+
+Open [the local documentation](http://127.0.0.1:8001). To generate the static site in `site/`, run `uvx zensical build`. Both commands use `zensical.toml` and the Markdown pages in `docs/`. They work independently of PHP and MariaDB.
+
+## Run with Nix
+
+On a checkout that includes the project's `flake.nix` (available on the `nix` branch), enable Nix flakes and use these commands from the repository root. The game still needs the database setup above.
 
 | Command | Local server |
 | --- | --- |
-| `nix run` | PHP game at <http://127.0.0.1:8000> |
-| `nix run .#docs` | Zensical docs with live reload at <http://127.0.0.1:8001> |
-
-The game uses the MariaDB connection in `src/config.php` and expects the `pendu` database described above. The docs can run independently.
-
+| `nix run` | PHP game on port 8000 |
+| `nix run .#docs` | Zensical preview on port 8001 |

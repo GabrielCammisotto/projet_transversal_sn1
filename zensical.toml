@@ -1,7 +1,6 @@
 [project]
-site_url = "https://www.example.com/"
 site_name = "The Hangled"
-# site_description = "Your project description"
+site_description = "Installation, player guides and developer documentation for The Hangled."
 # site_author = "Your name"
 
 # copyright = "Copyright &copy; 2026 Your name"
@@ -11,8 +10,17 @@ repo_name = "GabrielCammisotto/projet_transversal_sn1"
 # edit_uri = "edit/main/docs/"
 
 nav = [
-  { "Get started" = "index.md" },
-  { "Install " = "install.md" },
+  { "Overview" = "index.md" },
+  { "Getting started" = [{ "Installation" = "install.md" }] },
+  { "User guides" = [
+    { "Playing" = "playing.md" },
+    { "Administration" = "administration.md" },
+  ] },
+  { "Development" = [
+    { "Database" = "database.md" },
+    { "Game lifecycle" = "game-lifecycle.md" },
+    { "Testing" = "testing.md" },
+  ] },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
