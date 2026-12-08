@@ -1,94 +1,233 @@
-/*------------Header.php-----------*/
+/* Base */
+
+:root {
+    --page: #14161f;
+    --panel: #1e2130;
+    --nav: #2a2e3f;
+    --text: #f3efe4;
+    --muted: #b4b6c2;
+    --gold: #f2c14e;
+    --gold-hover: #ffd36e;
+    --border: #414559;
+    --input-border: #82869a;
+    --danger: #ffa9a9;
+    --danger-bg: #39242d;
+}
+
+body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--page);
+    margin: 0;
+    color: var(--text);
+}
+
+/* Shared buttons and forms */
+
+.btn {
+    display: inline-block;
+    padding: 15px 50px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.5s;
+    font-size: large;
+    font-weight: 800;
+}
+
+.game-action {
+    display: inline-block;
+    padding: 0.75rem 1.75rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--page);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.game-action:hover {
+    background: var(--gold-hover);
+}
+
+.auth-form {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.auth-form label {
+    font-weight: 600;
+}
+
+.auth-form input,
+.admin-dialog select {
+    min-width: 0;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    background: var(--page);
+    color: inherit;
+    font: inherit;
+    color-scheme: dark;
+}
+
+.play :focus-visible,
+.auth-card :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Header and navigation */
 
 .header {
-    margin: 0;
-    background-color: #2A2E3F;
-    color: #F3EFE4;
-    font-family:system-ui, sans-serif ;
+    background-color: var(--nav);
+    font-family: system-ui, sans-serif;
     border-bottom: 3px solid #808080;
 }
-.nav_bar{
+
+.nav_bar {
     display: flex;
     align-items: center;
     gap: 20px;
-    padding:10px 24px ;
+    padding: 10px 24px;
 }
+
 .nav_bar img {
     width: 30px;
     height: auto;
 }
+
 .title {
-    margin:0;
-    font-size: 30px ;
+    margin: 0;
+    font-size: 30px;
     font-weight: 700;
 }
-.title a{
+
+.title a,
+.option_bar a {
     text-decoration: none;
     color: inherit;
-    
 }
+
 .option_bar {
     margin-left: auto;
 }
+
 .option_bar ul {
     display: flex;
     align-items: center;
     gap: 45px;
     list-style: none;
 }
-.option_bar a {
-    text-decoration: none;
-    color: #F3EFE4;
-}
-.option_bar .bouton_nav{  
+
+.option_bar .bouton_nav {
     display: inline-block;
-    background: #F2C14E;
-    color: #2A2E3F;
+    background: var(--gold);
+    color: var(--nav);
     padding: 8px 30px;
     border-radius: 999px;
     font-weight: 700;
 }
-.option_bar .bouton_nav:hover{
-    background: #FFD36E; 
-    color:#808080;
+
+.option_bar .bouton_nav:hover {
+    background: var(--gold-hover);
+    color: #808080;
 }
-/*------------Toutes les pages : body-----------*/
-body{
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    min-height: 100vh;
-    min-height: 100dvh;
-    background-color:#14161F;
-    margin: 0;
-    color: #F3EFE4;
+
+@media (max-width: 48rem) {
+    .nav_bar,
+    .option_bar ul {
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+    }
+
+    .option_bar {
+        flex-basis: 100%;
+    }
+
+    .option_bar ul {
+        padding: 0;
+        margin: 0;
+    }
 }
-/*------------Index.php : titre-----------*/
-.index_title{
+
+/* Footer */
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 20px;
+    margin-top: 56px;
+    padding: 10px 24px;
+    background-color: var(--nav);
+    border-top: 1px solid #808080;
+    font-family: system-ui, sans-serif;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.brand img {
+    width: 22px;
+    height: auto;
+}
+
+.footer .accent {
+    color: var(--gold);
+}
+
+/* Home and rules introductions */
+
+.index_title {
     text-align: center;
     padding: 56px 16px 32px;
     font-family: system-ui, sans-serif;
 }
-.index_title h1{
+
+.intro {
+    text-align: center;
+    padding: 56px 0 32px;
+}
+
+.index_title h1,
+.intro h1 {
     margin: 0;
     font-weight: 800;
     letter-spacing: -1px;
     line-height: 1;
 }
-.index_title .subtitle {
+
+.index_title .subtitle,
+.intro p {
     margin: 16px 0 0;
-    color: #B4B6C2;
+    color: var(--muted);
     font-size: 18px;
 }
-.index_title .kicker{
-    margin: 0 0;
-    font-size:14px;
+
+.index_title .kicker {
+    margin: 0;
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing:4px;
+    letter-spacing: 4px;
     text-transform: uppercase;
-    color: #F2C14E;
+    color: var(--gold);
 }
-/*------------Index.php : cartes de difficulté-----------*/
+
+/* Difficulty cards */
+
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
@@ -96,76 +235,131 @@ body{
     gap: 20px;
     width: min(75rem, calc(100% - 2rem));
     margin-inline: auto;
+    --accent: var(--gold);
+    --accent-hover: var(--gold-hover);
 }
+
 .cards > form {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    background: #1E2130;
-    border: 4px solid #1E2130 ;
+    background: var(--panel);
+    border: 4px solid var(--panel);
     border-radius: 24px;
     padding: 24px;
     margin: 0;
 }
-.cards .btn {
-    margin-top: auto;
-}
-.cards p{
-    font-family: system-ui,sans-serif;
-    font-weight: 700;
-    letter-spacing: -1px;
-    text-transform:capitalize;
-}
-.cards h2{
-    margin: 0;
-    font-size: 32px;
-    font-family: system-ui,sans-serif;
-    font-weight: 700;
-    letter-spacing: -1px;
-    text-transform:capitalize;
- }
-/*------------Boutons .btn (index.php + rules.php)-----------*/
-.btn{
-    display: inline-block;
-    padding: 15px 50px;
-    font-size: 15px;
-    border-radius:999px;
-    margin-top: 10px;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.5s;
+
+.cards .easy {
+    --accent: #00ff00;
+    --accent-hover: #00c200;
 }
 
-/*------------Index.php : couleurs des cartes-----------*/
-.cards {
-    --accent: #F2C14E;
-    --accent-hover: #FFD36E;
-}
-.cards .easy {
-    --accent: #00FF00;
-    --accent-hover: #00C200;
-}
 .cards .medium {
     --accent: #ffa600;
-    --accent-hover: #D98D00;
+    --accent-hover: #d98d00;
 }
+
 .cards .hard {
     --accent: #ff0000;
-    --accent-hover: #C40000;
+    --accent-hover: #c40000;
 }
+
+.cards p,
 .cards h2 {
+    font-family: system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -1px;
+    text-transform: capitalize;
+}
+
+.cards h2 {
+    margin: 0;
+    font-size: 32px;
     color: var(--accent);
 }
+
 .cards .btn {
+    margin-top: auto;
     background: var(--accent);
-    font-size: large;
-    font-weight: 800;
 }
+
 .cards .btn:hover {
     background: var(--accent-hover);
 }
 
-/*------------Play.php-----------*/
+/* Rules */
+
+.how_to_play {
+    width: calc(100% - 2rem);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 16px 56px;
+    font-family: system-ui, sans-serif;
+}
+
+.rules_section {
+    background: var(--panel);
+    border-radius: 24px;
+    padding: 32px 24px;
+    margin-bottom: 20px;
+}
+
+.rules_section h2 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--gold);
+}
+
+.rules_section h3 {
+    margin: 24px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rules_section p {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.rules_list {
+    margin: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.rules_list strong,
+.rules_section p strong {
+    color: var(--text);
+}
+
+.example {
+    background: var(--page);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.rules_btn {
+    text-align: center;
+    margin-top: 32px;
+}
+
+.rules_btn .btn {
+    margin-top: 10px;
+    background: var(--gold);
+    color: var(--nav);
+    text-decoration: none;
+}
+
+.rules_btn .btn:hover {
+    background-color: var(--gold-hover);
+}
+
+/* Game */
+
 .play {
     width: calc(100% - 2rem);
     max-width: 38rem;
@@ -175,17 +369,18 @@ body{
 }
 
 .game-card {
-    background: #1E2130;
-    border: 1px solid #414559;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 24px;
     padding: clamp(1.25rem, 5vw, 3rem);
 }
 
-.game-heading, .guess-controls {
+.game-heading,
+.guess-controls {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: .75rem;
+    gap: 0.75rem;
 }
 
 .game-heading {
@@ -196,16 +391,22 @@ body{
     margin: 0;
     font-size: clamp(2rem, 6vw, 3rem);
     line-height: 1.1;
-    letter-spacing: -.04em;
+    letter-spacing: -0.04em;
 }
 
-.mistakes, .missed-letters {
-    color: #B4B6C2;
+.mistakes,
+.missed-letters {
+    color: var(--muted);
 }
 
-.mistakes strong, .missed-letters strong {
-    margin-left: .4em;
-    color: #F3EFE4;
+.mistakes strong,
+.missed-letters strong {
+    margin-left: 0.4em;
+    color: var(--text);
+}
+
+.missed-letters {
+    margin: 0 0 1.75rem;
 }
 
 .word-slots {
@@ -217,16 +418,76 @@ body{
 .word-slots span {
     flex: 1;
     max-width: 3.5rem;
-    padding: .5em 0;
-    border-bottom: 2px solid #F2C14E;
+    padding: 0.5em 0;
+    border-bottom: 2px solid var(--gold);
     border-radius: 6px 6px 0 0;
-    background: #14161F;
+    background: var(--page);
     text-align: center;
     font: bold clamp(1rem, 4vw, 2rem) monospace;
 }
 
+.img_prog {
+    position: absolute;
+    left: 3.5rem;
+    bottom: 10.5rem;
+    width: clamp(110px, 22vw, 280px);
+    height: auto;
+    z-index: 0;
+}
 
-/*------------Play.php : animation des lettres-----------*/
+.guess-form,
+.game-result {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+.guess-form + .guess-form {
+    margin-top: 1.25rem;
+}
+
+.guess-form label,
+.game-result p {
+    display: block;
+    margin: 0 0 0.75rem;
+    font-weight: 700;
+}
+
+.guess-controls input {
+    width: 3rem;
+    height: 2.75rem;
+    box-sizing: border-box;
+    background: var(--page);
+    border: 1px solid var(--input-border);
+    border-radius: 8px;
+    color: inherit;
+    text-align: center;
+    text-transform: uppercase;
+    font: bold 1.25rem monospace;
+}
+
+.guess-controls input[name="guess"] {
+    flex: 1 1 14rem;
+    min-width: 0;
+    padding-inline: 0.75rem;
+    text-align: left;
+}
+
+.game-result {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
+.game-result p {
+    flex-basis: 100%;
+}
+
+/* Game animations */
+
+.confetti {
+    display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .tile-reveal {
         position: relative;
@@ -245,26 +506,25 @@ body{
     }
 
     @keyframes flip-tile {
-        0%, 100% { transform: perspective(24rem) rotateX(0); }
-        50% { transform: perspective(24rem) rotateX(90deg); }
+        0%, 100% {
+            transform: perspective(24rem) rotateX(0);
+        }
+
+        50% {
+            transform: perspective(24rem) rotateX(90deg);
+        }
     }
 
     @keyframes uncover-letter {
-        0% { opacity: 1; }
-        50%, 100% { opacity: 0; }
+        0% {
+            opacity: 1;
+        }
+
+        50%, 100% {
+            opacity: 0;
+        }
     }
-}
 
-/*------------Play.php : mauvaises lettres et confettis-----------*/
-.missed-letters {
-    margin: 0 0 1.75rem;
-}
-
-.confetti {
-    display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
     .confetti {
         display: block;
         position: fixed;
@@ -277,18 +537,26 @@ body{
     .confetti span {
         position: absolute;
         top: -1rem;
-        width: .5rem;
-        height: .85rem;
+        width: 0.5rem;
+        height: 0.85rem;
         border-radius: 2px;
-        background: #F2C14E;
+        background: var(--gold);
         animation: confetti-fall 2s ease-in var(--delay) both;
     }
 
-    .confetti span:nth-child(3n + 1) { background: #69DCCB; }
-    .confetti span:nth-child(3n + 2) { background: #FF879A; }
+    .confetti span:nth-child(3n + 1) {
+        background: #69dccb;
+    }
+
+    .confetti span:nth-child(3n + 2) {
+        background: #ff879a;
+    }
 
     @keyframes confetti-fall {
-        80% { opacity: 1; }
+        80% {
+            opacity: 1;
+        }
+
         to {
             transform: translate(var(--drift), calc(100vh + 2rem)) rotate(var(--spin));
             opacity: 0;
@@ -296,221 +564,8 @@ body{
     }
 }
 
-/*------------Play.php : formulaires et fin de partie-----------*/
-.guess-form, .game-result {
-    padding-top: 1.25rem;
-    border-top: 1px solid #414559;
-}
-.game-result{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 16px;
-}
-.game-result p{
-    flex-basis: 100%;
-}
+/* Login and registration */
 
-.guess-form label, .game-result p {
-    display: block;
-    margin: 0 0 .75rem;
-    font-weight: 700;
-}
-
-.guess-controls input {
-    width: 3rem;
-    height: 2.75rem;
-    box-sizing: border-box;
-    background: #14161F;
-    border: 1px solid #82869A;
-    border-radius: 8px;
-    color: inherit;
-    text-align: center;
-    text-transform: uppercase;
-    font: bold 1.25rem monospace;
-}
-
-.guess-controls input[name="guess"] {
-    flex: 1 1 14rem;
-    min-width: 0;
-    padding-inline: .75rem;
-    text-align: left;
-}
-
-.guess-form + .guess-form {
-    margin-top: 1.25rem;
-}
-
-/*------------Boutons .game-action (play.php + auth-form.php + admin.php)-----------*/
-.game-action {
-    display: inline-block;
-    padding: .75rem 1.75rem;
-    border: 0;
-    border-radius: 999px;
-    background: #F2C14E;
-    color: #14161F;
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    
-}
-
-.game-action:hover {
-    background: #FFD36E;
-}
-
-/*------------Play.php : focus clavier-----------*/
-.play :focus-visible {
-    outline: 2px solid #F2C14E;
-    outline-offset: 3px;
-}
-
-/*------------Header.php : version téléphone-----------*/
-@media (max-width: 48rem) {
-    .nav_bar, .option_bar ul {
-        flex-wrap: wrap;
-        gap: .75rem 1rem;
-    }
-
-    .option_bar {
-        flex-basis: 100%;
-    }
-
-    .option_bar ul {
-        padding: 0;
-        margin: 0;
-    }
-}
-/*------------Rules.php-----------*/
-
-.how_to_play{
-    width: calc(100% - 2rem);
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 0 16px 56px;
-    font-family: system-ui, sans-serif;
-}
-.intro{
-    text-align: center;
-    padding: 56px 0 32px;
-}
-.intro h1{
-    margin: 0;
-    font-weight: 800;
-    letter-spacing: -1px;
-    line-height: 1;
-}
-.intro p{
-    margin: 16px 0 0;
-    color: #B4B6C2;
-    font-size: 18px;
-}
-.rules_section{
-    background: #1E2130;
-    border-radius: 24px;
-    padding: 32px 24px;
-    margin-bottom: 20px;
-}
-.rules_section h2{
-    margin: 0 0 16px;
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -1px;
-    color: #F2C14E;
-}
-.rules_section h3{
-    margin: 24px 0 8px;
-    font-size: 20px;
-    font-weight: 700;
-}
-.rules_section p{
-    color: #B4B6C2;
-    line-height: 1.5;
-}
-.rules_list{
-    margin: 0;
-    padding-left: 20px;
-    line-height: 1.8;
-    color: #B4B6C2;
-}
-.rules_list strong,
-.rules_section p strong{
-    color: #F3EFE4;
-}
-.rules_table{
-    width: 100%;
-    border-collapse: collapse;
-    margin: 16px 0;
-}
-.rules_table th,
-.rules_table td{
-    padding: 12px;
-    text-align: center;
-    border-bottom: 1px solid #2A2E3F;
-}
-.rules_table th{
-    color: #F2C14E;
-    font-weight: 700;
-}
-.example{
-    background: #14161F;
-    border-radius: 12px;
-    padding: 16px;
-}
-.example code{
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #F3EFE4;
-}
-.rules_btn{
-    text-align: center;
-    margin-top: 32px;
-}
-.rules_btn .btn{
-    background: #F2C14E;
-    color: #2A2E3F;
-    font-weight: 800;
-    font-size: large;
-    text-decoration: none;
-}
-.rules_btn .btn:hover{
-    background-color: #FFD36E;
-}
-/*------------Footer.php-----------*/
-.footer{
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 20px;
-    margin-top: 56px;
-    padding: 10px 24px;
-    background-color: #2A2E3F;
-    border-top: 1px solid #808080;
-    font-family: system-ui, sans-serif;
-    color: #F3EFE4;
-}
-.brand{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 700;
-}
-.brand img{
-    width: 22px;
-    height: auto;
-}
-.footer .accent{
-    color: #F2C14E;
-}
-.footer_copy{
-    margin: 0;
-    font-size: 13px;
-    color: #B4B6C2;
-}
-/*------------Login.php + Register.php (partials/auth-form.php)-----------*/
 .auth-wrap {
     width: calc(100% - 2rem);
     max-width: 28rem;
@@ -521,112 +576,95 @@ body{
 
 .auth-card {
     padding: clamp(1.25rem, 5vw, 2.5rem);
-    border: 1px solid #414559;
+    border: 1px solid var(--border);
     border-radius: 24px;
-    background: #1E2130;
+    background: var(--panel);
 }
 
 .auth-card h1 {
     margin: 0 0 1.5rem;
     font-size: clamp(2rem, 5vw, 2.5rem);
     line-height: 1.1;
-    letter-spacing: -.04em;
-}
-
-.auth-form {
-    display: grid;
-    gap: .5rem;
-}
-
-.auth-form label {
-    font-weight: 600;
-}
-
-.auth-form input,
-.admin-dialog select {
-    min-width: 0;
-    margin-bottom: .75rem;
-    padding: .75rem 1rem;
-    border: 1px solid #82869A;
-    border-radius: 8px;
-    background: #14161F;
-    color: inherit;
-    font: inherit;
-    color-scheme: dark;
-}
-
-.auth-card :focus-visible {
-    outline: 2px solid #F2C14E;
-    outline-offset: 3px;
+    letter-spacing: -0.04em;
 }
 
 .auth-form .form-error {
-    margin: 0 0 .75rem;
-    padding: .75rem 1rem;
-    border-left: 3px solid #FFA9A9;
-    background: #39242D;
-    color: #FFDADA;
+    margin: 0 0 0.75rem;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--danger);
+    background: var(--danger-bg);
+    color: #ffdada;
 }
 
 .auth-switch {
     margin: 1.5rem 0 0;
     text-align: center;
-    color: #B4B6C2;
+    color: var(--muted);
 }
 
 .auth-switch a {
-    color: #F2C14E;
-    text-underline-offset: .2em;
+    color: var(--gold);
+    text-underline-offset: 0.2em;
 }
-/*------------Ranking.php-----------*/
-table{
+
+/* Ranking */
+
+table {
     width: 100%;
     max-width: 700px;
     margin: 56px auto;
     border-collapse: separate;
     border-spacing: 0;
-    background: #1E2130;
+    background: var(--panel);
     border-radius: 24px;
     overflow: hidden;
     font-family: system-ui, sans-serif;
     font-size: 16px;
 }
-th{
+
+th {
     padding: 18px 24px;
     text-align: left;
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #F2C14E;
-    border-bottom: 2px solid #2A2E3F;
+    color: var(--gold);
+    border-bottom: 2px solid var(--nav);
 }
-td{
+
+td {
     padding: 14px 24px;
-    color: #F3EFE4;
-    border-bottom: 1px solid #2A2E3F;
+    color: var(--text);
+    border-bottom: 1px solid var(--nav);
 }
+
 th:last-child,
-td:last-child{
+td:last-child {
     text-align: right;
 }
-td:last-child{
+
+td:last-child {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
-tr:last-child td{
+
+tr:last-child td {
     border-bottom: none;
 }
-tr:hover td{
+
+tr:hover td {
     background: #252938;
 }
-tr.highlight td{
-    background: #3A3320;
-    color: #F2C14E;
+
+tr.highlight td {
+    background: #3a3320;
+    color: var(--gold);
     font-weight: 700;
 }
 
-/*------------Admin.php-----------*/
+/* Administration */
+
 .admin-page {
     width: min(72rem, calc(100% - 2rem));
     margin: clamp(2rem, 6vw, 5rem) auto;
@@ -636,7 +674,18 @@ tr.highlight td{
 .admin-page h1 {
     margin: 0 0 1.5rem;
     font-size: clamp(2rem, 5vw, 3rem);
-    letter-spacing: -.04em;
+    letter-spacing: -0.04em;
+}
+
+.admin-page h2 {
+    margin: 0 0 1rem;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.admin-page :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
 }
 
 .admin-lists {
@@ -649,30 +698,18 @@ tr.highlight td{
 .admin-panel {
     min-width: 0;
     padding: clamp(1rem, 3vw, 2rem);
-    border: 1px solid #414559;
+    border: 1px solid var(--border);
     border-radius: 24px;
-    background: #1E2130;
+    background: var(--panel);
 }
 
 .admin-players {
     grid-column: 1 / -1;
 }
 
-@media (max-width: 48rem) {
-    .admin-lists {
-        grid-template-columns: minmax(0, 1fr);
-    }
-}
-
-.admin-page h2 {
-    margin: 0 0 1rem;
-    color: #F2C14E;
-    font-size: 1.5rem;
-}
-
 .admin-panel h2 span {
-    margin-left: .35rem;
-    color: #B4B6C2;
+    margin-left: 0.35rem;
+    color: var(--muted);
     font-size: 1rem;
     font-variant-numeric: tabular-nums;
 }
@@ -688,15 +725,16 @@ tr.highlight td{
 .admin-list li {
     display: flex;
     align-items: center;
-    gap: clamp(.5rem, 2vw, 1.25rem);
-    padding: .75rem .25rem;
-    border-top: 1px solid #414559;
+    gap: clamp(0.5rem, 2vw, 1.25rem);
+    padding: 0.75rem 0.25rem;
+    border-top: 1px solid var(--border);
     overflow-wrap: anywhere;
 }
 
-.player-score, .word-difficulty {
+.player-score,
+.word-difficulty {
     margin-left: auto;
-    color: #B4B6C2;
+    color: var(--muted);
     text-align: right;
 }
 
@@ -705,9 +743,12 @@ tr.highlight td{
     font-variant-numeric: tabular-nums;
 }
 
-.admin-edit, .admin-add, .admin-cancel, .admin-delete {
-    padding: .5rem 1rem;
-    border: 1px solid #82869A;
+.admin-edit,
+.admin-add,
+.admin-cancel,
+.admin-delete {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--input-border);
     border-radius: 999px;
     color: inherit;
     background: transparent;
@@ -718,8 +759,8 @@ tr.highlight td{
 
 .admin-add {
     margin-top: 1rem;
-    border-color: #F2C14E;
-    color: #F2C14E;
+    border-color: var(--gold);
+    color: var(--gold);
 }
 
 .admin-list[aria-labelledby="difficulties-title"] .admin-delete-form {
@@ -727,32 +768,30 @@ tr.highlight td{
 }
 
 .admin-delete {
-    color: #FFA9A9;
+    color: var(--danger);
     border-color: currentColor;
 }
 
 .admin-delete:hover {
-    background: #39242D;
+    background: var(--danger-bg);
 }
 
-.admin-edit:hover, .admin-add:hover, .admin-cancel:hover {
-    background: #2A2E3F;
+.admin-edit:hover,
+.admin-add:hover,
+.admin-cancel:hover {
+    background: var(--nav);
 }
 
-.admin-page :focus-visible {
-    outline: 2px solid #F2C14E;
-    outline-offset: 2px;
-}
-
-.admin-empty, #points-player {
-    color: #B4B6C2;
+.admin-empty,
+#points-player {
+    color: var(--muted);
     overflow-wrap: anywhere;
 }
 
 .admin-dialog {
     box-sizing: border-box;
     width: min(28rem, calc(100% - 2rem));
-    color: #F3EFE4;
+    color: var(--text);
 }
 
 .admin-dialog::backdrop {
@@ -763,14 +802,11 @@ tr.highlight td{
     display: flex;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: .75rem;
+    gap: 0.75rem;
 }
 
-.img_prog {
-    position: absolute;                  
-    left: 3.5rem;                         
-    bottom: 10.5rem;                   
-    width: clamp(110px, 22vw, 280px); 
-    height: auto;                     
-    z-index: 0;
+@media (max-width: 48rem) {
+    .admin-lists {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
