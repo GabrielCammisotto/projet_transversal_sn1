@@ -19,3 +19,4 @@ $descriptions = [
 ];
 
 require __DIR__ . '/partials/index.php';
+?>
