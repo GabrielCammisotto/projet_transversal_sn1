@@ -748,7 +748,10 @@ tr.highlight td{
 }
 
 .img_prog {
-    position: absolute;
-    bottom: -50;
-    left: 0;
+    position: absolute;                  
+    left: 3.5rem;                         
+    bottom: 10.5rem;                   
+    width: clamp(110px, 22vw, 280px); 
+    height: auto;                     
+    z-index: 0;
 }
