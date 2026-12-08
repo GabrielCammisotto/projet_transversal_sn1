@@ -218,5 +218,5 @@ unset($_SESSION['word'], $_SESSION['found'], $_SESSION['missed'], $_SESSION['dif
 	<?php endif; ?>
 	</section>
 </main>
-<img class="img_prog" src="images/Pendu_<?= $attempt ?>.svg">
+<img class="img_prog" src="images/pendu_<?= $attempt ?>.svg">
 <?php include("footer.php")?>
