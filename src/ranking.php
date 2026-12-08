@@ -65,8 +65,6 @@ function display_scores($res) {
 		return ((int) $b->points <=> (int) $a->points) ?: strcmp($a->email, $b->email);
 	});
 
-	// display the table
-	// TODO styling
 	foreach ($scores->scores as $entry) {
 		$class = ($_SESSION["user_id"] == $entry->user_id) ? "highlight" : "";
 		echo "

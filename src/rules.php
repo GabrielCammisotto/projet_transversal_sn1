@@ -52,7 +52,6 @@
         <h3>Bonus</h3>
         <ul class="rules_list">
             <li><strong>+1 points</strong> for each life you have left when you win.</li>
-            <li><strong>+10 points</strong> if you win by guessing the whole word. ##TODO pas implémenter##</li>
         </ul>
 
         <p class="example">
