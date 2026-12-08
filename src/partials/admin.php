@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/../header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="admin-page">
     <h1>Game administration</h1>
     <div class="admin-lists">
@@ -109,4 +109,4 @@
     </dialog>
 </main>
 <script src="./js/admin.js"></script>
-<?php require __DIR__ . '/../footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

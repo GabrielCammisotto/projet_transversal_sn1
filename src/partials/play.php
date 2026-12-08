@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/../header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="play">
 	<section class="game-card" aria-labelledby="game-title">
 		<div class="game-heading">

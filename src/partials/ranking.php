@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/../header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="auth-wrap" lang="fr">
 	<h1>Global Ranking</h1>
 	
@@ -12,4 +12,4 @@
 
 
 </main>
-<?php require __DIR__ . '/../footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

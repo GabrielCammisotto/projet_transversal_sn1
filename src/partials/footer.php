@@ -1,4 +1,3 @@
-
 <footer class="footer">
         <div class="brand">
             <img src="./images/hangled-icone.svg" alt="logo">

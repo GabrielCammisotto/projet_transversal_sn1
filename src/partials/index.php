@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/../header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 	<main>
 		<section class="index_title">
 			<p class="kicker">The hangman game, reinvented</p>
@@ -17,4 +17,4 @@
 			<?php endforeach; ?>
 		</div>
 	</main>
-<?php require __DIR__ . '/../footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>

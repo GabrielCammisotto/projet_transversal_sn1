@@ -1,4 +1,4 @@
-<?php include("header.php")?>
+<?php include("./partials/header.php")?>
 <main class="how_to_play">
     <section class="intro">
         <h1>How to play</h1>
@@ -74,4 +74,4 @@
         <a href="./index.php" class="btn">Start a game</a>        
     </section>
 </main>
-<?php include("footer.php")?>
+<?php include("./partials/footer.php")?>

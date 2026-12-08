@@ -1,4 +1,4 @@
-<?php require __DIR__ . '/../header.php'; ?>
+<?php require __DIR__ . '/header.php'; ?>
 <main class="auth-wrap" lang="fr">
     <section class="auth-card">
         <h1><?= $isRegistration ? 'Inscription' : 'Se connecter' ?></h1>
@@ -22,4 +22,4 @@
         </p>
     </section>
 </main>
-<?php require __DIR__ . '/../footer.php'; ?>
+<?php require __DIR__ . '/footer.php'; ?>
