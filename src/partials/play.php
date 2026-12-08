@@ -37,6 +37,7 @@
 					<p>You lost! The word was <strong><?= htmlspecialchars($word) ?></strong>.</p>
 				<?php endif; ?>
 				<a class="game-action" href="play.php?diff=<?= $diff ?>">Play again</a>
+				<a class="game-action" href="index.php">Change difficulty</a>
 			</div>
 		<?php else: ?>
 			<form method="post" class="guess-form">
@@ -56,12 +57,6 @@
 				</div>
 			</form>
 		<?php endif; ?>
-		<?php if ($finished): ?>
-		<p>
-			<a href="play.php?diff=<?= $diff ?>">Play again</a> |
-			<a href="index.php">Change difficulty</a>
-		</p>
-	<?php endif; ?>
 	</section>
 </main>
 <img class="img_prog" src="images/pendu_<?= $attempt ?>.svg">
